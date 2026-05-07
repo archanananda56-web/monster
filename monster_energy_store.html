@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster Energy - Official Store</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #00d400;
+            --accent: #ffff00;
+            --dark-bg: #0d0d0d;
+            --card-bg: #1a1a1a;
+            --text-light: #ffffff;
+            --border-radius: 12px;
+            --shadow: 0 10px 40px rgba(0, 212, 0, 0.2);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== LOGIN SCREEN ===== */
+        .login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #00d400 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-screen::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 212, 0, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: glow 6s ease-in-out infinite;
+        }
+
+        .login-screen::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 255, 0, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -80px;
+            left: -80px;
+            animation: glow 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes glow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .login-container {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            padding: 50px 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 0 50px rgba(0, 212, 0, 0.3);
+            max-width: 420px;
+            width: 100%;
+            animation: slideUp 0.6s ease;
+            position: relative;
+            z-index: 10;
+            border: 2px solid var(--secondary);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 60px;
+            margin-bottom: 15px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .login-header h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .login-header p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--secondary);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            background: #2a2a2a;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(0, 212, 0, 0.5);
+            background: #333;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--secondary) 0%, #00ff00 100%);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 0, 0.6);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-screen {
+            display: none;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            padding: 20px 0;
+            box-shadow: 0 0 30px rgba(0, 212, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header-logo span {
+            color: var(--accent);
+        }
+
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-info p:first-child {
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .user-info p:last-child {
+            font-size: 12px;
+            color: var(--secondary);
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 24px;
+            color: var(--secondary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.2);
+            color: var(--accent);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--secondary);
+            color: #000;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(0, 212, 0, 0.05) 0%, rgba(0, 0, 0, 0.3) 100%);
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 212, 0, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 56px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            animation: slideUp 0.6s ease 0.2s both;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 30px;
+            animation: slideUp 0.6s ease 0.4s both;
+        }
+
+        /* Categories */
+        .categories {
+            max-width: 1200px;
+            margin: -40px auto 60px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .category-btn {
+            background: var(--card-bg);
+            border: 2px solid #333;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            border-color: var(--secondary);
+            background: rgba(0, 212, 0, 0.1);
+            color: var(--secondary);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 212, 0, 0.3);
+        }
+
+        /* Menu Section */
+        .menu-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 40px;
+            height: 40px;
+            background: var(--secondary);
+            border-radius: 50%;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .food-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            transition: var(--transition);
+            animation: slideUp 0.6s ease;
+            border: 2px solid #333;
+        }
+
+        .food-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+            border-color: var(--secondary);
+        }
+
+        .food-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .food-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .food-card:hover .food-image img {
+            transform: scale(1.15) rotate(2deg);
+        }
+
+        .food-image::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(0, 212, 0, 0.1) 100%);
+        }
+
+        .food-info {
+            padding: 20px;
+        }
+
+        .food-name {
+            font-weight: 800;
+            font-size: 16px;
+            color: var(--secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .food-desc {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .food-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .food-price {
+            font-weight: 800;
+            font-size: 20px;
+            color: var(--accent);
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, var(--secondary) 0%, #00ff00 100%);
+            color: #000;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .add-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 5px 20px rgba(0, 212, 0, 0.5);
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            box-shadow: -5px 0 40px rgba(0, 212, 0, 0.3);
+            transition: var(--transition);
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            border-left: 3px solid var(--secondary);
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            background: linear-gradient(135deg, var(--secondary) 0%, #00ff00 100%);
+            color: #000;
+            padding: 25px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            font-size: 20px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: #000;
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 700;
+        }
+
+        .close-cart:hover {
+            transform: rotate(90deg);
+        }
+
+        .cart-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .empty-cart-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(0, 212, 0, 0.05);
+            border-radius: 8px;
+            margin-bottom: 12px;
+            animation: slideUp 0.3s ease;
+            border-left: 3px solid var(--secondary);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+
+        .cart-item-price {
+            font-size: 12px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .cart-item-remove {
+            background: #ff0000;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .cart-item-remove:hover {
+            transform: scale(1.15);
+            background: #ff3333;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 2px solid var(--secondary);
+            background: rgba(0, 212, 0, 0.05);
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .price-row b {
+            color: var(--text-light);
+        }
+
+        .discount-row {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 20px;
+            padding-top: 12px;
+            border-top: 2px solid var(--secondary);
+        }
+
+        .order-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--secondary) 0%, #00ff00 100%);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 0, 0.5);
+        }
+
+        .order-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .cancel-btn {
+            width: 100%;
+            padding: 12px;
+            background: #333;
+            color: var(--text-light);
+            border: 2px solid #555;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cancel-btn:hover {
+            background: #444;
+            border-color: var(--secondary);
+        }
+
+        /* Order Status */
+        .order-status {
+            display: none;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(0, 212, 0, 0.1) 0%, rgba(0, 100, 0, 0.1) 100%);
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 15px;
+            border: 2px solid var(--secondary);
+        }
+
+        .order-status.show {
+            display: block;
+            animation: slideUp 0.4s ease;
+        }
+
+        .status-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+            animation: pulse 1.5s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .status-text {
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .contact-info {
+            font-size: 12px;
+            color: var(--secondary);
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            z-index: 150;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 36px;
+            }
+
+            .categories {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            }
+
+            .food-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .login-container {
+                padding: 40px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+<div class="login-screen" id="loginScreen">
+    <div class="login-container">
+        <div class="login-header">
+            <div class="logo">⚡</div>
+            <h1>Monster Energy</h1>
+            <p>UNLEASH THE BEAST</p>
+        </div>
+
+        <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="username" placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+            <label>Location</label>
+            <input type="text" id="location" placeholder="Enter delivery location">
+        </div>
+
+        <button class="login-btn" onclick="login()">
+            <i class="fas fa-arrow-right"></i> GET ENERGIZED
+        </button>
+    </div>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay"></div>
+
+<!-- MAIN SCREEN -->
+<div class="main-screen" id="mainScreen">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-logo">Monster <span>Energy</span></div>
+            
+            <div class="header-user">
+                <div class="user-info">
+                    <p id="headerUser">User</p>
+                    <p id="headerLocation">📍 Location</p>
+                </div>
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <div class="cart-count" id="cartCount" style="display:none;">0</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-content">
+            <h2>⚡ UNLEASH THE BEAST ⚡</h2>
+            <p>Premium Energy Drinks Delivered to Your Door - Fast & Fresh</p>
+        </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="categories">
+        <button class="category-btn active" onclick="filterCategory('all')">All</button>
+        <button class="category-btn" onclick="filterCategory('classic')">Classic</button>
+        <button class="category-btn" onclick="filterCategory('ultra')">Ultra</button>
+        <button class="category-btn" onclick="filterCategory('juice')">Juice</button>
+        <button class="category-btn" onclick="filterCategory('dragon')">Dragon</button>
+    </div>
+
+    <!-- Menu -->
+    <div class="menu-section" id="menuSection">
+        <!-- Classic Section -->
+        <h3 class="section-title">⚡ Classic Monster</h3>
+        <div class="food-grid" id="classicGrid">
+            <div class="food-card" data-category="classic">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1608949712991-1a1e4a58aae6?w=400&h=300&fit=crop" alt="Monster Original">
+                </div>
+                <div class="food-info">
+                    <div class="food-name">Monster Original</div>
+                    <div class="food-desc">Classic Green Energy Drink</div>
+                    <div class="food-footer">
+                        <span class="food-price">₹120</span>
+                        <button class="add-btn" onclick="addToCart('Monster Original',120)">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-card" data-category="classic">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1609501676725-7186f017a4b5?w=400&h=300&fit=crop" alt="Monster Ultra">
+                </div>
+                <div class="food-info">
+                    <div class="food-name">Monster Ultra</div>
+                    <div class="food-desc">Zero Sugar, Maximum Energy</div>
+                    <div class="food-footer">
+                        <span class="food-price">₹130</span>
+                        <button class="add-btn" onclick="addToCart('Monster Ultra',130)">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-card" data-category="classic">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=400&h=300&fit=crop" alt="Monster Black">
+                </div>
+                <div class="food-info">
+                    <div class="food-name">Monster Black</div>
+                    <div class="food-desc">Dark Berry Flavor</div>
+                    <div class="food-footer">
+                        <span class="food-price">₹125</span>
+                        <button class="add-btn" onclick="addToCart('Monster Black',125)">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ultra Section -->
+        <h3 class="section-title">✨ Ultra Series</h3>
+        <div class="food-grid" id="ultraGrid">
+            <div class="food-card" data-category="ultra">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1608270861620-7300174bda0c?w=400&h=300&fit=crop" alt="Monster Ultra White">
+                </div>
+                <div class="food-info">
+                    <div class="food-name">Monster Ultra White</div>
+                    <div class="food-desc">Crisp Taste, Zero Sugar</div>
+                    <div class="food-footer">
+                        <span class="food-price">₹135</span>
+                        <button class="add-btn" onclick="addToCart('Monster Ultra White',135)">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-card" data-category="ultra">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1608270861620-7300174bda0c?w=400&h=300&fit=crop" alt="Monster Ultra Red">
+                </div>
+                <div class="food-info">
+                    <div class="food-name">Monster Ultra Red</div>
+                    <div class="food-desc">Watermelon Power</div>
+                    <div class="food-footer">
+                        <span class="food-price">₹135</span>
+                        <button class="add-btn" onclick="addToCart('Monster Ultra Red',135)">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-card" data-category="ultra">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1599599810694-b5ac4dd33cba?w=400&h=300&fit=crop" alt="Monster Ultra Violet">
+                </div>
+                <div class="food-info">
+                    <div class="food-name">Monster Ultra Violet</div>
+                    <div class="food-desc">Citrus Blast</div>
+                    <div class="food-footer">
+                        <span class="food-price">₹135</span>
+                        <button class="add-btn" onclick="addToCart('Monster Ultra Violet',135)">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Juice Section -->
+        <h3 class="section-title">🍊 Juice Series</h3>
+        <div class="food-grid" id="juiceGrid">
+            <div class="food-card" data-category="juice">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&h=300&fit=crop" alt="Monster Mango Loco">
+                </div>
+                <div class="food-info">
+                    <div class="food-name">Monster Mango Loco</div>
+                    <div class="food-desc">Tropical Mango Flavor</div>
+                    <div class="food-footer">
+                        <span class="food-price">₹140</span>
+                        <button class="add-btn" onclick="addToCart('Monster Mango Loco',140)">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-card" data-category="juice">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1619683614338-68e109675adc?w=400&h=300&fit=crop" alt="Monster Pineapple">
+                </div>
+                <div class="food-info">
+                    <div class="food-name">Monster Pineapple</div>
+                    <div class="food-desc">Fresh Pineapple Juice</div>
+                    <div class="food-footer">
+                        <span class="food-price">₹140</span>
+                        <button class="add-btn" onclick="addToCart('Monster Pineapple',140)">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-card" data-category="juice">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1615485276934-a65bde786fah?w=400&h=300&fit=crop" alt="Monster Papillon">
+                </div>
+                <div class="food-info">
+                    <div class="food-name">Monster Papillon</div>
+                    <div class="food-desc">Passion Fruit Mix</div>
+                    <div class="food-footer">
+                        <span class="food-price">₹140</span>
+                        <button class="add-btn" onclick="addToCart('Monster Papillon',140)">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dragon Series -->
+        <h3 class="section-title">🐉 Dragon Series</h3>
+        <div class="food-grid" id="dragonGrid">
+            <div class="food-card" data-category="dragon">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1599599810694-b5ac4dd33cba?w=400&h=300&fit=crop" alt="Monster Dragon Tea">
+                </div>
+                <div class="food-info">
+                    <div class="food-name">Monster Dragon Tea</div>
+                    <div class="food-desc">Green Tea Power</div>
+                    <div class="food-footer">
+                        <span class="food-price">₹145</span>
+                        <button class="add-btn" onclick="addToCart('Monster Dragon Tea',145)">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-card" data-category="dragon">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop" alt="Monster Dragon Red">
+                </div>
+                <div class="food-info">
+                    <div class="food-name">Monster Dragon Red</div>
+                    <div class="food-desc">Spiced Berry Blend</div>
+                    <div class="food-footer">
+                        <span class="food-price">₹145</span>
+                        <button class="add-btn" onclick="addToCart('Monster Dragon Red',145)">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-card" data-category="dragon">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1550547990-25967503f3f7?w=400&h=300&fit=crop" alt="Monster Dragon Tropical">
+                </div>
+                <div class="food-info">
+                    <div class="food-name">Monster Dragon Tropical</div>
+                    <div class="food-desc">Exotic Fruit Mix</div>
+                    <div class="food-footer">
+                        <span class="food-price">₹150</span>
+                        <button class="add-btn" onclick="addToCart('Monster Dragon Tropical',150)">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3>⚡ Your Cart</h3>
+        <button class="close-cart" onclick="toggleCart()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <div class="cart-body">
+        <div class="empty-cart" id="emptyCart" style="display:none;">
+            <div class="empty-cart-icon">⚡</div>
+            <p>Your cart is empty</p>
+            <p style="font-size: 12px; margin-top: 10px;">Add energy drinks to unleash the beast!</p>
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="order-status" id="orderStatus">
+            <div class="status-icon" id="statusIcon">⚡</div>
+            <div class="status-text" id="statusText">Preparing your order...</div>
+            <div class="contact-info" id="contactInfo">📞 Delivery Partner: 9876543210</div>
+        </div>
+    </div>
+
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+        <div class="price-row">
+            <span>Subtotal:</span>
+            <b>₹<span id="subtotal">0</span></b>
+        </div>
+        <div class="price-row discount-row">
+            <span>Discount (10%):</span>
+            <b>-₹<span id="discount">0</span></b>
+        </div>
+        <div class="total-row">
+            <span>Total:</span>
+            <span>₹<span id="final">0</span></span>
+        </div>
+
+        <button class="order-btn" id="orderBtn" onclick="placeOrder()">
+            <i class="fas fa-check-circle"></i> PLACE ORDER
+        </button>
+        <button class="cancel-btn" id="cancelBtn" onclick="cancelOrder()" style="display:none;">
+            <i class="fas fa-times"></i> Cancel Order
+        </button>
+    </div>
+</div>
+
+<script>
+let cart = [];
+let orderActive = false;
+let currentCategory = 'all';
+
+function login() {
+    const name = document.getElementById('username').value;
+    const location = document.getElementById('location').value;
+
+    if(!name || !location) {
+        alert('Please enter your name and location');
+        return;
+    }
+
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('mainScreen').style.display = 'block';
+
+    document.getElementById('headerUser').innerText = name;
+    document.getElementById('headerLocation').innerText = '📍 ' + location;
+}
+
+function filterCategory(category) {
+    currentCategory = category;
+    
+    document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+
+    const cards = document.querySelectorAll('.food-card');
+    cards.forEach(card => {
+        if(category === 'all' || card.dataset.category === category) {
+            card.style.display = 'block';
+            setTimeout(() => {
+                card.style.animation = 'slideUp 0.3s ease';
+            }, 10);
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+
+function addToCart(name, price) {
+    cart.push({name, price});
+    updateCart();
+    
+    const btn = event.target.closest('.add-btn');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-check"></i> ADDED!';
+    btn.style.background = '#00ff00';
+    
+    setTimeout(() => {
+        btn.innerHTML = originalText;
+        btn.style.background = '';
+    }, 1500);
+}
+
+function updateCart() {
+    const cartItemsDiv = document.getElementById('cartItems');
+    const emptyCart = document.getElementById('emptyCart');
+    const cartFooter = document.getElementById('cartFooter');
+    const cartCount = document.getElementById('cartCount');
+
+    if(cart.length === 0) {
+        cartItemsDiv.innerHTML = '';
+        emptyCart.style.display = 'block';
+        cartFooter.style.display = 'none';
+        cartCount.style.display = 'none';
+        return;
+    }
+
+    emptyCart.style.display = 'none';
+    cartFooter.style.display = 'block';
+    cartCount.style.display = 'flex';
+    cartCount.innerText = cart.length;
+
+    cartItemsDiv.innerHTML = '';
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'cart-item';
+        itemDiv.innerHTML = `
+            <div class="cart-item-info">
+                <div class="cart-item-name">${item.name}</div>
+                <div class="cart-item-price">₹${item.price}</div>
+            </div>
+            <button class="cart-item-remove" onclick="removeFromCart(${index})">
+                <i class="fas fa-trash"></i>
+            </button>
+        `;
+        cartItemsDiv.appendChild(itemDiv);
+        total += item.price;
+    });
+
+    const discount = Math.round(total * 0.10);
+    const final = total - discount;
+
+    document.getElementById('subtotal').innerText = total;
+    document.getElementById('discount').innerText = discount;
+    document.getElementById('final').innerText = final;
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function toggleCart() {
+    document.getElementById('cartSidebar').classList.toggle('active');
+    document.getElementById('overlay').classList.toggle('active');
+}
+
+document.getElementById('overlay').addEventListener('click', toggleCart);
+
+function placeOrder() {
+    if(cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+    }
+
+    orderActive = true;
+    document.getElementById('orderStatus').classList.add('show');
+    document.getElementById('orderBtn').disabled = true;
+    document.getElementById('cancelBtn').style.display = 'block';
+
+    let stage = 0;
+    const statuses = [
+        { icon: '⚡', text: 'Charging up your order...', contact: '📞 Delivery Partner: 9876543210' },
+        { icon: '🚚', text: 'Beast is on the way...', contact: '📍 Out for delivery' },
+        { icon: '✅', text: 'UNLEASHED!', contact: '🙏 Enjoy the power!' }
+    ];
+
+    const updateStatus = () => {
+        if(!orderActive) return;
+        
+        const status = statuses[stage];
+        document.getElementById('statusIcon').innerText = status.icon;
+        document.getElementById('statusText').innerText = status.text;
+        document.getElementById('contactInfo').innerText = status.contact;
+
+        stage++;
+        if(stage < statuses.length) {
+            setTimeout(updateStatus, 5000);
+        } else {
+            setTimeout(() => {
+                cart = [];
+                updateCart();
+                document.getElementById('orderStatus').classList.remove('show');
+                document.getElementById('orderBtn').disabled = false;
+                document.getElementById('cancelBtn').style.display = 'none';
+                orderActive = false;
+            }, 2000);
+        }
+    };
+
+    updateStatus();
+}
+
+function cancelOrder() {
+    orderActive = false;
+    document.getElementById('orderStatus').classList.remove('show');
+    document.getElementById('orderBtn').disabled = false;
+    document.getElementById('cancelBtn').style.display = 'none';
+    cart = [];
+    updateCart();
+}
+</script>
+
+</body>
+</html>
